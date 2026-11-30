@@ -64,6 +64,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .done{background:#fff;color:var(--ink);border-radius:20px;padding:26px;max-width:560px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .done h3{font-size:26px;margin:8px 0}
 .done p{color:var(--muted)}
+.next{list-style:none;counter-reset:n;padding:0;margin:4px 0 18px;display:grid;gap:10px}
+.next li{counter-increment:n;position:relative;padding:12px 14px 12px 52px;background:#F6F4EF;border-radius:14px;font-size:15px;color:var(--muted);line-height:1.4}
+.next li::before{content:counter(n);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ocean);color:#fff;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif}
+.next b{display:block;color:var(--ink);font-size:15.5px}
 .hp{position:absolute;left:-9999px}
 @media(max-width:620px){.inputs{grid-template-columns:1fr}.btn{width:100%}}
 
@@ -264,6 +268,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 /* sticky mobile */
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;transform:translateY(140%);transition:transform .3s}
 .sticky.show{transform:none}
+.joined .sticky{display:none!important}
+.joined .count{display:none}
+.joined .trust{display:none}
 .sticky .btn{width:100%;box-shadow:0 14px 30px -8px rgba(0,0,0,.45)}
 @media(max-width:720px){.sticky{display:block}}
 </style>
@@ -278,7 +285,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="20" height="32" style="color:#fff"><use href="#logo"/></svg>First App Club</a>
-  <a class="navcta" href="#join">Join the waitlist</a>
+  <a class="navcta" id="navcta" href="#join">Join the waitlist</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -302,9 +309,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
         <div class="done" id="done" hidden>
           <svg width="44" height="44" fill="#F2B33D"><use href="#star"/></svg>
           <h3 id="doneTitle">You're on the list! 🎉</h3>
-          <p id="doneMsg">Watch your inbox. You'll hear from me before the January group opens, with an early-bird price just for the waitlist.</p>
-          <button class="btn" id="share" type="button">Copy link to share with a friend</button>
+          <p id="doneMsg">Your spot is saved. Here's what happens next:</p>
+          <ol class="next">
+            <li><b>Watch your inbox 📬</b>Your early-bird price ($97 USD / $129 CAD) arrives before doors open.</li>
+            <li><b>Start dreaming 💡</b>Jot down the app you've always wished existed. Any idea counts.</li>
+            <li><b>January: we build 🚀</b>20 minutes a day, together, until your app is in the stores.</li>
+          </ol>
+          <button class="btn" id="share" type="button" style="width:100%">Bring a friend: copy your link</button>
           <p id="shareMsg" style="margin:10px 0 0;font-size:14px"></p>
+          <p style="margin:12px 0 0;font-size:14px"><a href="#" id="again" style="color:var(--teal)">Sign up someone else</a></p>
         </div>
       </div>
       <div class="trust">
@@ -457,7 +470,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
             <div><span class="was">$147</span><span class="amt">$97</span><small>USD</small></div>
           </div>
           <span class="eb">★ Early-bird price, only for the waitlist</span>
-          <a class="btn" href="#join" style="margin-top:18px;width:100%">Get the early-bird price</a>
+          <a class="btn" id="coursecta" href="#join" style="margin-top:18px;width:100%">Get the early-bird price</a>
         </div>
       </div>
       <p class="fxnote">*CAD amounts are estimates based on today's exchange rate. Prices and taxes can change.</p>
@@ -493,10 +506,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 
 <section class="band final">
   <div class="wrap">
-    <h2>New year. New skill. Your own app.</h2>
-    <p>Join the free waitlist and be first in line when the January group opens. New Year's is coming:</p>
+    <h2 id="finalH">New year. New skill. Your own app.</h2>
+    <p id="finalP">Join the free waitlist and be first in line when the January group opens. New Year's is coming:</p>
     <div class="count" id="count" aria-label="Time until the new year"></div>
-    <a class="btn" href="#join">Save my spot</a>
+    <a class="btn" id="finalcta" href="#join">Save my spot</a>
+    <p id="finalShareMsg" style="font-size:15px;margin:12px auto 0"></p>
   </div>
 </section>
 
@@ -534,10 +548,36 @@ tick();setInterval(tick,30000);
 const f=document.getElementById("wl"),err=document.getElementById("err"),go=document.getElementById("go");
 const params=new URLSearchParams(location.search);
 const src=(params.get("utm_source")||params.get("ref")||document.referrer.replace(/^https?:\/\//,"").split("/")[0]||"direct").slice(0,80);
-function showDone(again){
-  f.hidden=true;document.getElementById("done").hidden=false;
-  if(again){document.getElementById("doneTitle").textContent="You're already on the list!";document.getElementById("doneMsg").textContent="Your spot is saved. Watch your inbox for the January start and your early-bird price.";}
+function store(v){try{v?localStorage.setItem("fac_joined","1"):localStorage.removeItem("fac_joined")}catch(x){}}
+function joinedMode(on){
+  document.body.classList.toggle("joined",on);
+  f.hidden=on;document.getElementById("done").hidden=!on;
+  const set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
+  if(on){
+    set("navcta","✓ You're on the list");
+    set("coursecta","✓ Your early-bird spot is saved");
+    set("finalH","You're in! Bring a friend along.");
+    set("finalP","Know someone who always says they'd love to build an app? Send them the link so you can start together in January.");
+    set("finalcta","Copy link to share");
+  }else{
+    set("navcta","Join the waitlist");
+    set("coursecta","Get the early-bird price");
+    set("finalH","New year. New skill. Your own app.");
+    set("finalP","Join the free waitlist and be first in line when the January group opens. New Year's is coming:");
+    set("finalcta","Save my spot");
+  }
 }
+function showDone(again){
+  store(true);joinedMode(true);
+  if(again){document.getElementById("doneTitle").textContent="You're already on the list!";document.getElementById("doneMsg").textContent="Good news, your spot is already saved. Here's what happens next:";}
+}
+async function copyLink(msgEl){
+  const url=location.origin+location.pathname;
+  try{await navigator.clipboard.writeText(url);msgEl.textContent="Link copied. Thanks for sharing!"}catch(x){msgEl.textContent=url}
+}
+document.getElementById("finalcta").addEventListener("click",e=>{if(document.body.classList.contains("joined")){e.preventDefault();copyLink(document.getElementById("finalShareMsg"))}});
+document.getElementById("again").addEventListener("click",e=>{e.preventDefault();store(false);joinedMode(false);f.reset();go.disabled=false;go.textContent="Save my spot";document.getElementById("doneTitle").textContent="You're on the list! 🎉";document.getElementById("finalShareMsg").textContent="";document.getElementById("fn").focus()});
+try{if(localStorage.getItem("fac_joined")==="1")joinedMode(true)}catch(x){}
 f.addEventListener("submit",async e=>{
   e.preventDefault();err.textContent="";
   if(document.getElementById("web").value)return showDone(false);
@@ -553,10 +593,7 @@ f.addEventListener("submit",async e=>{
     throw new Error(r.status);
   }catch(x){err.textContent="Something went wrong. Please try again in a minute.";go.disabled=false;go.textContent="Save my spot"}
 });
-document.getElementById("share").addEventListener("click",async()=>{
-  const m=document.getElementById("shareMsg"),url=location.origin+location.pathname;
-  try{await navigator.clipboard.writeText(url);m.textContent="Link copied. Thanks for sharing!"}catch(x){m.textContent=url}
-});
+document.getElementById("share").addEventListener("click",()=>copyLink(document.getElementById("shareMsg")));
 const sticky=document.getElementById("sticky"),hero=document.getElementById("top");
 new IntersectionObserver(([en])=>sticky.classList.toggle("show",!en.isIntersecting)).observe(hero);
 }
