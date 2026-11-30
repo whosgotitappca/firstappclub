@@ -237,6 +237,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .proof p{color:var(--muted);margin:0;font-size:15.5px}
 .hidesm{}
 @media(max-width:520px){.hidesm{display:none}.count div:last-child{display:none}}
+.qlabel{display:block;font-weight:700;font-size:14px;color:var(--teal);margin:6px 0 12px}
+.qproof{display:flex;gap:12px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.qproof b{color:var(--ink)}
+.pic2.sm{width:42px;height:42px;border-radius:12px}
 /* faq */
 .faq{max-width:780px;margin:40px auto 0}
 details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
@@ -471,10 +475,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <p class="sub">Building it wasn't the hard part. The hard part was all the confusing steps in between that nobody warns you about. I figured out every one of them, so you don't have to.</p>
       <p class="sub"><b style="color:var(--ink)">30 Days to App is my exact path, minus the headaches. Step by step, 20 minutes a day. Now it's your turn.</b></p>
     </div>
-    <div class="proof">
-      <div class="phead"><span class="pic2"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="24" height="27" rx="4"/><rect x="10" y="2" width="10" height="6" rx="2" fill="#0F4C5C"/><path d="M8 16l2.5 2.5L15 14M8 25l2.5 2.5L15 23M18 17h5M18 26h5"/></svg></span><div><b>Who's Got It: Trips &amp; Parties</b><span>Built by Suzanne, with AI</span></div></div>
-      <div class="prow"><div><b>5.0</b><span class="st">★★★★★</span><small>App Store rating</small></div><div><b>Live</b><span class="st">✓</span><small>on the App Store</small></div></div>
-      <p>The proof it works: a real app, built by a regular person, in the store today.</p>
+    <div class="quote">
+      <span class="qlabel">A note from the founder</span>
+      <p>I worked through the hard steps so you only need 20 minutes a day. If I can do it, you can too.</p>
+      <div class="who"><span class="avatar">S</span><span><b style="color:var(--ink)">Suzanne Merriman</b><br>Founder, First App Club</span></div>
+      <div class="qproof"><span class="pic2 sm"><svg width="20" height="22" viewBox="0 0 30 34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="24" height="27" rx="4"/><rect x="10" y="2" width="10" height="6" rx="2" fill="#0F4C5C"/><path d="M8 16l2.5 2.5L15 14M8 25l2.5 2.5L15 23M18 17h5M18 26h5"/></svg></span><span>Creator of <b>Who's Got It: Trips &amp; Parties</b><br><span class="stars">★★★★★</span> 5.0 on the App Store</span></div>
     </div>
   </div>
 </section>
