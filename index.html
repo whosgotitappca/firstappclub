@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>First App Club · 30 Days to App</title>
-<meta name="description" content="Build your first app in 30 days, 20 minutes a day. No coding needed. Join the free waitlist for the January start.">
+<title>First App Club · Online course: build your first app in 30 days</title>
+<meta name="description" content="An online course: build your first app with AI in 30 days, 20 minutes a day. No coding needed. Join the free waitlist for the January start.">
 <meta property="og:title" content="Build your first app in 30 days · First App Club">
 <meta property="og:description" content="20 minutes a day. No coding needed. Join the free waitlist for the January start.">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .win{background:linear-gradient(135deg,#FFF1D6,#FFD99A);border-radius:16px;padding:14px;text-align:center;font-size:13px;color:#5A3A00}
 .win b{display:block;font:700 18px "Space Grotesk",sans-serif;margin:4px 0 2px}
 .journey{position:absolute;right:-10px;top:56%;transform:translateY(-50%);z-index:3;width:240px;background:#fff;color:var(--ink);border-radius:24px;padding:22px 22px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
-.jh{font:700 18px "Space Grotesk";margin-bottom:14px}
+.jh{font:700 18px "Space Grotesk",sans-serif;margin-bottom:14px}
 .journey ol{list-style:none;margin:0;padding:0;position:relative}
 .journey ol::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:var(--line)}
 .journey li{position:relative;display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:14px;color:var(--muted)}
@@ -100,8 +100,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .journey li.goal .dot{background:linear-gradient(135deg,var(--sun2),var(--sun));border-color:var(--sun);color:#2A1600}
 .journey li.goal b{color:#B26A00}
 @keyframes bob{50%{transform:translateY(-10px)}}
+.peek{position:absolute;left:30%;top:0;transform:translateX(-50%);z-index:4;white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;backdrop-filter:blur(6px)}
 @media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.pic{height:540px}}
-@media(max-width:560px){.pic{height:auto;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:10px}.sun{top:30%}.phone{position:relative;left:auto;top:auto;transform:rotate(-3deg);width:236px;height:470px}.journey{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:330px}}
+@media(max-width:560px){.peek{position:static;transform:none}.pic{height:auto;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:10px}.sun{top:30%}.phone{position:relative;left:auto;top:auto;transform:rotate(-3deg);width:236px;height:470px}.journey{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:330px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* proof strip */
@@ -113,7 +114,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
 .step{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line);position:relative;overflow:hidden}
-.step .n{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:700 22px "Space Grotesk";color:#fff;margin-bottom:18px}
+.step .n{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;color:#fff;margin-bottom:18px}
 .step p{color:var(--muted);margin:10px 0 0}
 .s1 .n{background:var(--teal)}.s2 .n{background:var(--sun)}.s3 .n{background:var(--ocean)}
 .step::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;opacity:.12}
@@ -124,7 +125,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;position:relative}
 .wk{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;border-top:6px solid var(--c)}
 .wktop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.wkn{background:var(--c);color:#fff;font:700 14px "Space Grotesk";padding:5px 12px;border-radius:99px}
+.wkn{background:var(--c);color:#fff;font:700 14px "Space Grotesk",sans-serif;padding:5px 12px;border-radius:99px}
 .wkd{color:var(--muted);font-size:13.5px;font-weight:500}
 .wk h3{font-size:22px}
 .wk ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:10px}
@@ -177,7 +178,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .toggle{display:inline-flex;background:rgba(0,0,0,.25);border-radius:99px;padding:4px}
 .toggle button{border:0;background:none;color:#CFE6EA;font:700 15px "DM Sans";padding:8px 18px;border-radius:99px;cursor:pointer;min-height:40px}
 .toggle button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.amt{font:700 clamp(50px,7vw,76px)/1 "Space Grotesk";color:var(--gold);white-space:nowrap}
+.amt{font:700 clamp(50px,7vw,76px)/1 "Space Grotesk",sans-serif;color:var(--gold);white-space:nowrap}
 .amt small{font-size:.3em;color:#CFE6EA;margin-left:6px}
 .amt.soon{font-size:clamp(34px,4.4vw,48px);color:#fff;padding:12px 0}
 .price p{font-size:15.5px;margin:12px 0 0}
@@ -191,7 +192,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .fee.total b{font-weight:700;font-size:17px}
 .fee.total em{font-style:normal;color:var(--gold);font-size:34px}
 .fee.total small{margin-left:6px;font-size:14px;color:#CFE6EA}
-.was{font:700 26px "Space Grotesk";color:#9FB9BE;text-decoration:line-through;margin-top:8px}
+.was{font:700 26px "Space Grotesk",sans-serif;color:#9FB9BE;text-decoration:line-through;margin-top:8px}
 .incl{list-style:none;padding:0;margin:8px 0 6px;text-align:left;display:grid;gap:8px;width:100%;max-width:400px}
 .incl li{position:relative;padding-left:26px;font:15px/1.4 "DM Sans",sans-serif;color:#E3F0F2}
 .incl li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-weight:700}
@@ -212,20 +213,30 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .feetable tfoot td:first-child{font:700 15px "DM Sans",sans-serif;color:#fff}
 .both{display:flex;justify-content:center;gap:28px;margin:10px 0 4px;flex-wrap:wrap}
 .both>div{display:flex;flex-direction:column;align-items:center}
-.both .was{font:700 18px "Space Grotesk";color:#9FB9BE;text-decoration:line-through}
-.both .amt{font:700 clamp(38px,4.4vw,48px)/1 "Space Grotesk";color:var(--gold)}
+.both .was{font:700 18px "Space Grotesk",sans-serif;color:#9FB9BE;text-decoration:line-through}
+.both .amt{font:700 clamp(38px,4.4vw,48px)/1 "Space Grotesk",sans-serif;color:var(--gold)}
 .both small{color:#CFE6EA;font-weight:700;font-size:13px;margin-top:4px}
 .notinc{display:inline-block;margin:-4px 0 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:99px}
 .fxnote{position:relative;text-align:center;font-size:13.5px;margin:18px 0 0}
 @media(max-width:760px){.prices{grid-template-columns:1fr}}
+.plan{position:relative;display:grid;gap:18px;max-width:560px;margin:0 auto}
+.plan .course .amt{margin-top:2px}
+.plan .course .was{margin-top:14px}
+.price.extra{padding:22px 26px}
+.price.extra .ptitle{font-size:19px}
+.price.extra p{font-size:14.5px}
+.extra .fees2{max-width:none}
+.extra .fees2 li span small{display:block;margin:2px 0 0}
+.feesum{margin:12px 0 0;font-size:16px!important;color:#E3F0F2}
+.feesum b{color:var(--gold)!important}
 
 /* story */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
 .quote{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,44px);position:relative}
-.quote::before{content:"“";position:absolute;top:-30px;left:24px;font:700 120px/1 "Space Grotesk";color:var(--sun)}
-.quote p{font:500 clamp(21px,2.3vw,27px)/1.35 "Space Grotesk";margin:0}
+.quote::before{content:"“";position:absolute;top:-30px;left:24px;font:700 120px/1 "Space Grotesk",sans-serif;color:var(--sun)}
+.quote p{font:500 clamp(21px,2.3vw,27px)/1.35 "Space Grotesk",sans-serif;margin:0}
 .quote .who{margin-top:18px;color:var(--muted);font-size:15px;display:flex;gap:12px;align-items:center}
-.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--sun2),var(--sun));display:grid;place-items:center;font:700 18px "Space Grotesk";color:#2A1600}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--sun2),var(--sun));display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif;color:#2A1600}
 @media(max-width:860px){.story{grid-template-columns:1fr}}
 
 .proof{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.5vw,36px);box-shadow:0 30px 60px -30px rgba(15,76,92,.35)}
@@ -256,7 +267,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
 summary{cursor:pointer;list-style:none;padding:20px 56px 20px 22px;font-weight:700;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#E2F2F4;color:var(--teal);display:grid;place-items:center;font:700 20px "Space Grotesk"}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#E2F2F4;color:var(--teal);display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif}
 details[open] summary::after{content:"–";background:var(--sun);color:#2A1600}
 details .a{padding:0 22px 20px;color:var(--muted)}
 
@@ -265,7 +276,7 @@ details .a{padding:0 22px 20px;color:var(--muted)}
 .final p{color:#CFE6EA;font-size:20px;margin:16px auto 30px;max-width:560px}
 .count{display:flex;justify-content:center;gap:12px;margin:0 0 30px}
 .count div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 18px;min-width:88px}
-.count b{display:block;font:700 34px "Space Grotesk";color:var(--gold)}
+.count b{display:block;font:700 34px "Space Grotesk",sans-serif;color:var(--gold)}
 .count small{color:#BFDDE2}
 footer{background:#051E25;color:#8FB1B7;font-size:14px;padding:26px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
@@ -297,9 +308,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="pill"><svg width="15" height="15" fill="#F2B33D"><use href="#star"/></svg><b>New:</b> 30 Days to App<span class="hidesm"> · first group starts January</span></span>
-      <h1>Build your first app in 30 days. <span class="glow">20 minutes a day.</span></h1>
-      <p class="lede">No coding. No tech background. Just one small win a day until your own app is sent to the App Store.</p>
+      <span class="pill"><svg width="15" height="15" fill="#F2B33D"><use href="#star"/></svg><b>Online course</b><span class="hidesm"> · first group starts January</span></span>
+      <h1>Build your own iPhone app in 30 days. <span class="glow">20 minutes a day.</span></h1>
+      <p class="lede">An online, step-by-step course that shows you how to build your own app with AI, even if you've never written a line of code. Join the free waitlist to save your spot and get the early-bird price.</p>
 
       <div id="join">
         <form class="form" id="wl" novalidate>
@@ -327,7 +338,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
         </div>
       </div>
       <div class="trust">
-        <span><svg width="14" height="14" fill="#F2B33D"><use href="#star"/></svg>Free to join</span>
+        <span><svg width="14" height="14" fill="#F2B33D"><use href="#star"/></svg>Waitlist is free, no payment today</span>
         <span><svg width="14" height="14" fill="#F2B33D"><use href="#star"/></svg>Early-bird price for the waitlist</span>
         <span><svg width="14" height="14" fill="#F2B33D"><use href="#star"/></svg>No Mac needed</span>
       </div>
@@ -335,9 +346,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 
     <div class="pic" aria-hidden="true">
       <div class="sun"></div>
+      <span class="peek">A peek inside the course</span>
       <div class="phone"><div class="screen">
         <div class="notch"><i></i></div>
-        <div class="top"><small>30 Days to App</small><b>Day 4 of 30</b><div class="bar"><span></span></div></div>
+        <div class="top"><small>Your lesson today</small><b>Day 4 of 30</b><div class="bar"><span></span></div></div>
         <div class="list">
           <div class="t ok"><i><svg width="12" height="12"><use href="#chk"/></svg></i><span>Name your app</span></div>
           <div class="t ok"><i><svg width="12" height="12"><use href="#chk"/></svg></i><span>Sketch the first screen</span></div>
@@ -364,6 +376,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   <span>📱 App Store · Google Play coming soon</span>
   <span>🍁 Made in Ontario, Canada</span>
 </div></div>
+
+<section class="band" id="how" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="center" style="max-width:720px">
+      <span class="eyebrow">How it works</span>
+      <h2>Three simple steps</h2>
+      <p class="sub center" style="margin-top:14px">First App Club is an online course. You follow one short lesson a day, and AI writes the code for you.</p>
+    </div>
+    <div class="steps">
+      <div class="step s1"><div class="n">1</div><h3>Join the free waitlist</h3><p>Add your name and email above. There's nothing to pay today.</p></div>
+      <div class="step s2"><div class="n">2</div><h3>Get your early-bird offer</h3><p>Before the January group opens, I'll email you a link to sign up at the lower waitlist price.</p></div>
+      <div class="step s3"><div class="n">3</div><h3>Start building in January</h3><p>One lesson a day, about 20 minutes, until your app is sent to the App Store.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="weeks">
   <div class="wrap">
@@ -424,7 +451,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <div>
         <span class="eyebrow">The part nobody tells you</span>
         <h2>You're not just building an app. You're starting a business.</h2>
-        <p>Don't worry, it's easier than it sounds. When it's time, I'll show you the simple business setup, one easy step at a time, for both 🇨🇦 Canada and 🇺🇸 the U.S.</p>
+        <p>Don't worry, it's easier than it sounds. When it's time, I'll show you the simple business setup, one easy step at a time, for both Canada and the U.S.</p>
       </div>
       <div class="chips">
         <span>✅ Getting paid by Apple</span>
@@ -443,25 +470,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <div class="costhead">
         <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#FFD18A">No surprises</span>
         <h2>What it costs</h2>
-        <p style="margin-top:12px;font-size:18px">Two separate costs: the developer fees you pay to set up your accounts, and the Course that walks you through it.</p>
-      </div>
-      <div class="prices">
-        <div class="price">
-          <h3 class="ptitle">Developer fees</h3>
-          <p style="margin:0 0 6px">Paid directly to Apple and your AI tool.</p>
-          <div class="feehead">CAD* · USD</div>
-          <ul class="incl fees2">
-            <li><span>Apple Developer <small>yearly</small></span><b>$135 · $99</b></li>
-            <li><span>Claude Pro <small>monthly</small></span><b>$28 · $20</b></li>
-          </ul>
-          <div class="both">
-            <div><span class="was" style="visibility:hidden">$0</span><span class="amt">$163</span><small>CAD*</small></div>
-            <div><span class="was" style="visibility:hidden">$0</span><span class="amt">$119</span><small>USD</small></div>
-          </div>
-          <span class="eb">To get started · Not included in the Course price</span>
+        <p style="margin-top:12px;font-size:18px">The waitlist is free. Here's what you'll pay when the course opens.</p>
+        <div class="toggle" role="group" aria-label="Currency">
+          <button type="button" data-cur="usd" aria-pressed="true">USD</button>
+          <button type="button" data-cur="cad" aria-pressed="false">CAD</button>
         </div>
+      </div>
+      <div class="plan">
         <div class="price course">
-          <h3 class="ptitle">The Course</h3>
+          <h3 class="ptitle">The course</h3>
           <p style="margin:0 0 6px">Your step-by-step guide from idea to app in 30 days.</p>
           <ul class="incl">
             <li>30 days of lessons, about 20 minutes a day</li>
@@ -470,15 +487,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
             <li>Business basics for Canada and the U.S.</li>
             <li>Build with the January group</li>
           </ul>
-          <div class="both">
-            <div><span class="was">$195</span><span class="amt">$129</span><small>CAD</small></div>
-            <div><span class="was">$147</span><span class="amt">$97</span><small>USD</small></div>
-          </div>
+          <span class="was"><span class="cur" data-usd="$147" data-cad="$195">$147</span></span>
+          <span class="amt"><span class="cur" data-usd="$97" data-cad="$129">$97</span><small class="cur" data-usd="USD" data-cad="CAD">USD</small></span>
           <span class="eb">★ Early-bird price, only for the waitlist</span>
           <a class="btn" id="coursecta" href="#join" style="margin-top:18px;width:100%">Get the early-bird price</a>
         </div>
+        <div class="price extra">
+          <h3 class="ptitle">Plus: app fees</h3>
+          <p style="margin:0 0 6px">Every app builder needs these two accounts. You pay Apple and the AI company directly, not me. We set them up together on Day 1.</p>
+          <ul class="incl fees2">
+            <li><span>Apple Developer account <small>yearly · lets you put apps on the App Store</small></span><b class="cur" data-usd="$99" data-cad="$135">$99</b></li>
+            <li><span>Claude Pro <small>monthly · the AI that writes your app's code</small></span><b class="cur" data-usd="$20" data-cad="$28">$20</b></li>
+          </ul>
+          <p class="feesum">About <b class="cur" data-usd="$119 USD" data-cad="$163 CAD">$119 USD</b> to get started</p>
+        </div>
       </div>
-      <p class="fxnote">*CAD amounts are estimates based on today's exchange rate. Prices and taxes can change.</p>
+      <p class="fxnote">CAD amounts for the app fees are estimates based on today's exchange rate. Prices and taxes can change.</p>
     </div>
   </div>
 </section>
@@ -491,7 +515,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <p class="sub" style="margin-top:16px">I'm not a coder. I'm not a tech person. I have a full-time job.</p>
       <p class="sub"><b style="color:var(--ink)">And I still built an app that's live on the App Store. My app, Who's Got It: Trips &amp; Parties, was built with AI.</b></p>
       <p class="sub">The app itself came together fast with AI. What slowed me down was everything around it: the accounts, the approvals, the tax forms, the rejections. I worked through every one of them, so you don't have to.</p>
-      <p class="sub"><b style="color:var(--ink)">30 Days to App is my exact path, minus the headaches. Step by step, 20 minutes a day. Now it's your turn.</b></p>
+      <p class="sub"><b style="color:var(--ink)">This course is my exact path, minus the headaches. Step by step, 20 minutes a day. Now it's your turn.</b></p>
     </div>
     <div class="quote">
       <span class="qlabel">A note from the founder</span>
@@ -541,6 +565,13 @@ const faqs=[
   ["How much is the course?","The course is $147 USD ($195 CAD). Waitlist members get the early-bird price of $97 USD ($129 CAD). Joining the waitlist is free."]
 ];
 document.getElementById("faqList").innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><div class="a">${a}</div></details>`).join("");
+
+function setCur(c){
+  document.querySelectorAll(".cur").forEach(el=>{el.textContent=el.dataset[c]});
+  document.querySelectorAll(".toggle button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cur===c));
+}
+document.querySelectorAll(".toggle button").forEach(b=>b.addEventListener("click",()=>setCur(b.dataset.cur)));
+setCur(/-CA$/i.test(navigator.language||"")||/Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Montreal/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"")?"cad":"usd");
 
 function tick(){
   const now=new Date(),el=document.getElementById("count");
